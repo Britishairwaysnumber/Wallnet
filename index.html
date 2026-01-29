@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet App - Secure Global Payments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 h-screen overflow-hidden">
+
+    <div id="login-screen" class="fixed inset-0 bg-[#0f172a] flex items-center justify-center z-50">
+        <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-2xl mx-4">
+            <div class="flex justify-center mb-4">
+                <div
+                    class="bg-blue-600 text-white w-16 h-16 flex items-center justify-center rounded-xl text-3xl shadow-lg">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Wallet App</h1>
+                <p class="text-gray-500 mt-1">Secure Global Payments</p>
+            </div>
+
+            <form id="login-form" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                    <input type="password" id="password"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md transform active:scale-95">
+                    Secure Login
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-gray-400 text-xs flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>256-bit SSL Encrypted</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="hidden h-full flex flex-col bg-gray-50 fade-in overflow-y-auto">
+
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white w-10 h-10 flex items-center justify-center rounded-lg text-xl">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 leading-tight">Wallet App</h1>
+                        <p class="text-xs text-gray-400 font-semibold tracking-wider">BUSINESS ACCOUNT</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right">
+                    <div class="hidden sm:block">
+                        <p class="text-sm font-bold text-gray-800 uppercase">Roger David B.</p>
+                        <p class="text-xs text-gray-500" id="display-email">user@email.com</p>
+                    </div>
+                    <div class="text-gray-400 hover:text-gray-600 cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-xl" onclick="logout()" title="Logout"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow p-6 max-w-7xl mx-auto w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-blue-600 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 h-full w-1/3 opacity-10 transform translate-x-10">
+                            <i class="fa-solid fa-wallet text-9xl"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="text-blue-100 text-sm font-semibold tracking-wide uppercase mb-2">Available
+                                Balance</p>
+                            <h2 class="text-5xl font-bold mb-6">£12,000.00</h2>
+
+                            <button onclick="addMoneyRestriction()"
+                                class="bg-blue-500 hover:bg-blue-400 text-white px-6 py-2 rounded-lg text-sm font-semibold border border-blue-400 transition flex items-center gap-2">
+                                <i class="fa-solid fa-circle-plus"></i> Add Money
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-arrow-down-long"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-900">Deposit Received</p>
+                                        <p class="text-xs text-gray-500">7/15/2025</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-green-600">+£12,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 h-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Withdraw Funds</h3>
+
+                        <div
+                            class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-blue-600 font-bold uppercase mb-1">Withdrawal Method</p>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-paypal text-blue-800 text-lg"></i>
+                                    <span class="font-bold text-gray-800 italic">PayPal</span>
+                                </div>
+                            </div>
+                            <span class="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded font-bold">Instant</span>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Amount (GBP)</label>
+                            <input type="number" id="withdraw-amount"
+                                class="w-full text-2xl font-bold p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-gray-700"
+                                placeholder="0.00">
+                        </div>
+
+                        <button onclick="handleWithdraw()"
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-lg transition transform active:scale-95 mb-4">
+                            Withdraw to PayPal
+                        </button>
+
+                        <p class="text-xs text-center text-red-500 font-semibold leading-relaxed">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Minimum withdrawal amount: £15,000
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. LOGIN LOGIC ---
+        const VALID_EMAIL = "daveb_hvac@msn.com";
+        const VALID_PASS = "Secure@2026";
+        const loginScreen = document.getElementById('login-screen');
+        const dashboardScreen = document.getElementById('dashboard-screen');
+        const emailInput = document.getElementById('email');
+        const passInput = document.getElementById('password');
+        const displayEmail = document.getElementById('display-email');
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (emailInput.value === VALID_EMAIL && passInput.value === VALID_PASS) {
+                displayEmail.textContent = emailInput.value;
+                loginScreen.classList.add('hidden');
+                dashboardScreen.classList.remove('hidden');
+                dashboardScreen.classList.add('flex');
+            } else {
+                alert('Invalid Credentials! Please try again.');
+                passInput.value = '';
+            }
+        });
+
+        function logout() {
+            dashboardScreen.classList.add('hidden');
+            dashboardScreen.classList.remove('flex');
+            loginScreen.classList.remove('hidden');
+            emailInput.value = '';
+            passInput.value = '';
+        }
+
+        // --- 2. ADD MONEY RESTRICTION ---
+        function addMoneyRestriction() {
+            // "only administrator can add the money on it"
+            alert("Action Denied: Only the Company Administrator can add funds to this account.");
+        }
+
+        // --- 3. WITHDRAWAL LOGIC ---
+        function handleWithdraw() {
+            const amountInput = document.getElementById('withdraw-amount');
+            const amount = parseFloat(amountInput.value);
+
+            if (!amount || amount <= 0) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+
+            // "Minimum amount is 15000 gbp must"
+            if (amount < 15000) {
+                alert("Error: The minimum withdrawal amount is £15,000.");
+            } else {
+                // If amount is >= 15000, show success or processing message
+                // Since the balance is only 12,000, technically they can't withdraw 15k, 
+                // but per your instructions, we just validate the input number against the limit.
+                alert(`Processing withdrawal for £${amount.toLocaleString()}...`);
+            }
+        }
+    </script>
+</body>
+
+</html>
